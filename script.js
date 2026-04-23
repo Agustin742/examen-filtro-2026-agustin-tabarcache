@@ -21,17 +21,32 @@ function getPresentation(characterName, characterClassName, characterLevel) {
   return `${characterName} — ${characterClassName} (Nivel ${characterLevel})`;
 }
 
+const challengeForm = document.getElementById("challenge-form");
 
-const damageResult = calculateDamage(attack, defense);
-console.log("Damage:", damageResult);
+challengeForm.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-const aliveStatus = isAlive(health);
-console.log("Is alive:", aliveStatus);
+  const challengerNameInput = document.getElementById("challenger-name").value;
+  const challengerClassInput = document.getElementById("challenger-class").value;
+  const challengerLevelInput = Number(
+    document.getElementById("challenger-level").value
+  );
 
-const spellCost = 30;
-const isStunned = false;
-const canCast = canCastSpell(mana, spellCost, isStunned);
-console.log("Can cast spell:", canCast);
+  const damageResult = calculateDamage(attack, defense);
+  console.log("Damage:", damageResult);
 
-const presentation = getPresentation(name, characterClass, level);
-console.log("Presentation:", presentation);
+  const aliveStatus = isAlive(health);
+  console.log("Is alive:", aliveStatus);
+
+  const spellCost = 30;
+  const isStunned = false;
+  const canCast = canCastSpell(mana, spellCost, isStunned);
+  console.log("Can cast spell:", canCast);
+
+  const presentation = getPresentation(
+    challengerNameInput,
+    challengerClassInput,
+    challengerLevelInput
+  );
+  console.log("Presentation:", presentation);
+});
